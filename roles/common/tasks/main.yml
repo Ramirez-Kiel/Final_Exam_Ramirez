@@ -1,0 +1,19 @@
+---
+- name: update apt
+  ansible.builtin.apt:
+    update_cache: yes
+  when: ansible_os_family == 'Debian'
+
+- name: update dnf
+  ansible.builtin.dnf:
+    update_cache: yes
+  when: ansible_os_family == 'RedHat'
+
+- name: motd
+  ansible.builtin.copy:
+    dest: /etc/motd
+    content: "Ansible Managed by {{ motd_user | default('unknown_user') }}\n"
+    owner: root
+    group: root
+    mode: '0644'
+

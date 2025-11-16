@@ -1,0 +1,11 @@
+---
+- name: start enterprise and monitoring
+  hosts: all
+  become: true
+  vars_files:
+    - ./config.yml
+
+  roles:
+    - common
+    - apache
+    - node_exporter
